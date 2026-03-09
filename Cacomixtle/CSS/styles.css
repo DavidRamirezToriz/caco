@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Outfit:wght@200;400;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+:root {
+    --gold: #c5a059;
+    --black: #0a0a0a;
+    --near-black: #1a1a1a;
+    --white: #ffffff;
+    --talavera: #003366;
+    --font-fancy: 'Playfair Display', serif;
+    --font-main: 'Outfit', sans-serif;
+    --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: var(--font-main); 
+    background-color: var(--white); 
+    color: var(--black); 
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar Estilo Boutique Lujo */
+.navbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px);
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+/* Ajuste Pro para el Logo */
+.brand-logo {
+    width: 60px; /* Tamaño ideal para que no se vea gigante */
+    height: auto;
+    object-fit: contain;
+    /* Filtro para que el negro del logo resalte más si es necesario */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); 
+    transition: var(--transition);
+}
+
+.navbar-brand:hover .brand-logo {
+    transform: rotate(-5deg) scale(1.1); /* Un pequeño juego cuando pasas el mouse */
+}
+
+/* Para que el texto "CACOMIXTLE" no se pegue al logo */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+/* Barra de Talavera Dinámica */
+.talavera-divider {
+    height: 12px;
+    width: 100%;
+    background-image: linear-gradient(90deg, 
+        var(--talavera) 25%, #fff 25%, #fff 50%, 
+        var(--talavera) 50%, var(--talavera) 75%, #fff 75%, #fff 100%);
+    background-size: 30px 30px;
+    margin: 40px 0;
+    opacity: 0.8;
+}
+
+/* Hero Section High-End */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #fff 0%, #f4f4f4 100%);
+}
+
+.hero-content h1 {
+    font-family: var(--font-fancy);
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: 0.8;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    letter-spacing: 12px;
+    font-weight: 200;
+    color: #888;
+    text-transform: uppercase;
+}
+
+/* Grid de Productos Premium */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 50px;
+    padding: 80px 0;
+}
+
+.product-card {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: var(--transition);
+}
+
+.img-container {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: #f9f9f9;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover img { transform: scale(1.1); }
+
+.price-box {
+    padding: 25px 0;
+    text-align: center;
+}
+
+.price-old { text-decoration: line-through; color: #bbb; font-weight: 200; margin-right: 15px; }
+.price-new { color: var(--gold); font-weight: 700; font-size: 1.4rem; }
+
+/* Botones de Acción */
+.btn-premium {
+    background: var(--black);
+    color: var(--white);
+    padding: 22px 50px;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    width: 100%;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-premium:hover {
+    background: var(--near-black);
+    letter-spacing: 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Footer Masivo */
+.footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 0 50px;
+    text-align: center;
+}
+
+.footer-logo { font-family: var(--font-fancy); font-size: 3rem; margin-bottom: 30px; display: block; color: #fff; text-decoration: none; }
+
+.footer-socials { display: flex; justify-content: center; gap: 40px; margin-bottom: 50px; }
+.footer-socials a { color: var(--white); font-size: 2rem; transition: 0.3s; opacity: 0.5; }
+.footer-socials a:hover { opacity: 1; transform: translateY(-5px); color: var(--gold); }
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .product-grid { grid-template-columns: 1fr; padding: 40px 20px; }
+    .hero { height: 60vh; }
+    .navbar-brand { font-size: 2rem; }
+}
